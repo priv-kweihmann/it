@@ -91,13 +91,13 @@ def name_check(a, *b):
 def constant_check(a, *b):
     if PY38_PLUS and isinstance(a, ast.Constant):
         constant_value = a.value
-    elif PY38_MINUS and isinstance(a, (ast.Str, ast.Bytes)):
+    elif PY38_MINUS and isinstance(a, (ast.Constant)):
         constant_value = a.s
-    elif PY38_MINUS and isinstance(a, ast.Num):
+    elif PY38_MINUS and isinstance(a, ast.Constant):
         constant_value = a.n
-    elif PY38_MINUS and isinstance(a, ast.Ellipsis):
+    elif PY38_MINUS and isinstance(a, ast.Constant):
         constant_value = Ellipsis
-    elif PY38_MINUS and isinstance(a, ast.NameConstant):
+    elif PY38_MINUS and isinstance(a, ast.Constant):
         constant_value = a.value
     else:
         return False
